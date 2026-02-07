@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">💕 Valentine</div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Home</span>
+            </a>
+            <a href="#" class="nav-link" data-page="quiz">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-text">Quiz</span>
+            </a>
+            <a href="#" class="nav-link" data-page="leaderboard">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-text">Leaderboard</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Landing Page -->
+    <div class="page page-landing active" id="landingPage" data-section="home">
+        <div class="card glass-card">
+            <div class="envelope">
+                <div class="heart-icon">💌</div>
+            </div>
+            <h1 class="title">Will You Be My Valentine?</h1>
+            <p class="subtitle">Someone special has a question for you...</p>
+            <div class="name-input-container">
+                <input type="text" id="playerName" class="name-input" placeholder="Enter your name first 💕"
+                    maxlength="20">
+            </div>
+            <button class="btn btn-primary pulse" id="openBtn" disabled>Open Letter 💝</button>
+        </div>
+    </div>
+
+    <!-- Question Page -->
+    <div class="page page-question" id="questionPage" data-section="home">
+        <div class="card glass-card question-card">
+            <div class="big-heart">❤️</div>
+            <h1 class="question-title">Will You Be My Valentine?</h1>
+            <p class="question-subtitle">Please say yes... pretty please? 🥺</p>
+            <div class="buttons-container">
+                <button class="btn btn-yes" id="yesBtn">Yes! 💖</button>
+                <button class="btn btn-no" id="noBtn">No 💔</button>
+            </div>
+            <p class="hint-text" id="hintText"></p>
+        </div>
+    </div>
+
+    <!-- Success Page -->
+    <div class="page page-success" id="successPage" data-section="home">
+        <div class="card glass-card success-card">
+            <div class="celebration">🎉</div>
+            <h1 class="success-title">Yay! You Made Me So Happy!</h1>
+            <div class="love-animation">
+                <span>💕</span><span>💖</span><span>💗</span><span>💓</span><span>💝</span>
+            </div>
+            <p class="success-message">I knew you'd say yes! Now take the love quiz to see how compatible we are! 🥰</p>
+            <button class="btn btn-primary" id="goToQuizBtn">Take Love Quiz 💕</button>
+        </div>
+        <div class="confetti" id="confetti"></div>
+    </div>
+
+    <!-- Quiz Page -->
+    <div class="page page-quiz" id="quizPage" data-section="quiz">
+        <div class="card glass-card quiz-card">
+            <div class="quiz-header">
+                <span class="quiz-icon">💘</span>
+                <h2 class="quiz-title">Love Compatibility Quiz</h2>
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">Question 1/5</span>
+                </div>
+            </div>
+            <div class="quiz-content" id="quizContent">
+                <p class="quiz-question" id="quizQuestion"></p>
+                <div class="quiz-options" id="quizOptions"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Result Page -->
+    <div class="page page-result" id="resultPage" data-section="quiz">
+        <div class="card glass-card result-card">
+            <div class="result-icon" id="resultIcon">💕</div>
+            <h2 class="result-title" id="resultTitle">Your Love Score!</h2>
+            <div class="score-display">
+                <div class="score-circle" id="scoreCircle">
+                    <span class="score-value" id="scoreValue">0</span>
+                    <span class="score-label">points</span>
+                </div>
+            </div>
+            <p class="result-message" id="resultMessage"></p>
+            <div class="result-buttons">
+                <button class="btn btn-primary" id="retakeQuizBtn">Retake Quiz 🔄</button>
+                <button class="btn btn-secondary" id="viewLeaderboardBtn">View Leaderboard 🏆</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Page -->
+    <div class="page page-leaderboard" id="leaderboardPage" data-section="leaderboard">
+        <div class="card glass-card leaderboard-card">
+            <div class="leaderboard-header">
+                <span class="leaderboard-icon">🏆</span>
+                <h2 class="leaderboard-title">Love Champions</h2>
+                <p class="leaderboard-subtitle">Top Valentine's Quiz Scorers</p>
+            </div>
+            <div class="leaderboard-content">
+                <div class="leaderboard-loading" id="leaderboardLoading">
+                    <span class="loading-heart">💕</span>
+                    <p>Loading champions...</p>
+                </div>
+                <div class="leaderboard-list" id="leaderboardList"></div>
+                <div class="leaderboard-empty" id="leaderboardEmpty" style="display: none;">
+                    <span>🥺</span>
+                    <p>No scores yet! Be the first to take the quiz!</p>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="takeQuizFromLeaderboard">Take Quiz Now 💕</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
